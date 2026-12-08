@@ -1,18 +1,33 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
-import { CreateUser } from '../../dtos/CreateUser.dto';
-import { UsersService } from '../../service/users/users.service';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from "@nestjs/common";
+import { UsersService } from "../../service/users/users.service";
+import { CreateUser } from "../../dtos/CreateUser.dto";
+import { UpdateUser } from "../../dtos/UpdateUser.dto";
+
 
 @Controller('users')
-export class UsersController {
-    constructor(private userService : UsersService){}
+export class UsersController{
+
+    constructor(private userService : UsersService){
+
+    }
+
     @Get()
     getUser(){
-       return this.userService.findUser();
+        return this.userService.getUser();
     }
 
     @Post()
-    createUser(@Body() createUserDto : CreateUser){
-        this.userService.createUser(createUserDto);
+    createUser(@Body() userDto : CreateUser){
+       return this.userService.createUser(userDto);
     }
 
+    @Put(':id')
+    async updateUser(@Param('id',ParseIntPipe) id : number, @Body() userUpdate : UpdateUser){
+        await this.userService.updateUser(id,userUpdate);
+    }
+
+    @Delete(':id')
+    deleteUser(@Param('id',ParseIntPipe) id : number){
+        return this.userService.deleteUser(id);
+    }
 }

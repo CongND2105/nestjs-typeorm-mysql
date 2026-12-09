@@ -1,13 +1,15 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { HttpException, HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { User } from "../../../typeorm/entities/User";
-import { CreateUserParams, UpdateUserParams } from "../../../utils/types";
+import { CreateUserParams, CreateUserProfilesParam, UpdateUserParams } from "../../../utils/types";
+import { Profiles } from "../../../typeorm/entities/Profiles";
 
 @Injectable()
 export class UsersService{
 
-    constructor(@InjectRepository(User) private userRepo : Repository<User>){}
+    constructor(@InjectRepository(User) private userRepo : Repository<User>,
+                @InjectRepository(Profiles) private profilesRepo : Repository<Profiles>){}
 
     getUser(){
         return this.userRepo.find();
@@ -30,5 +32,14 @@ export class UsersService{
         throw new NotFoundException(`User #${id} not found`);
       }
       return result;
+    }
+    async createUserProfiles(id : number, userProfiles : CreateUserProfilesParam){
+        const user = await this.userRepo.findOneBy({id});
+        if(!user) 
+            throw new HttpException('user notfound',HttpStatus.BAD_REQUEST);
+        const newUserProfiles = this.profilesRepo.create(userProfiles);
+        const saveUserProfiles = await this.profilesRepo.save(newUserProfiles);
+        user.profiles = saveUserProfiles;
+        return this.userRepo.save(user);
     }
 }

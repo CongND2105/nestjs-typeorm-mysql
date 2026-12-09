@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from "@
 import { UsersService } from "../../service/users/users.service";
 import { CreateUser } from "../../dtos/CreateUser.dto";
 import { UpdateUser } from "../../dtos/UpdateUser.dto";
+import { CreateUserProfiles } from "../../dtos/CreateUserProfiles.dto";
 
 
 @Controller('users')
@@ -29,5 +30,10 @@ export class UsersController{
     @Delete(':id')
     deleteUser(@Param('id',ParseIntPipe) id : number){
         return this.userService.deleteUser(id);
+    }
+
+    @Post(':id/profiles')
+    createUserProfiles(@Param('id', ParseIntPipe) id : number, @Body() userProfiles : CreateUserProfiles){
+        return this.userService.createUserProfiles(id,userProfiles);
     }
 }

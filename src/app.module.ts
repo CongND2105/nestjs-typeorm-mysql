@@ -5,6 +5,7 @@
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { User } from './typeorm/entities/User';
 import { UsersModule } from './users/users.module';
+import { Profiles } from './typeorm/entities/Profiles';
 
 
   @Module({
@@ -23,7 +24,7 @@ import { UsersModule } from './users/users.module';
         username:configService.get<string>('DB_USERNAME','kong'),
         password:configService.get<string>('DB_PASSWORD',''),
         database:configService.get<string>('DB_DATABASE'),
-        entities: [User],
+        entities: [User,Profiles],
         synchronize: true,
       }),
     }),

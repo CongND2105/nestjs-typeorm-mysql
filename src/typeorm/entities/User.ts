@@ -1,4 +1,7 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Profiles } from "./Profiles";
+import { Post } from "./Post";
+
 
 @Entity({name: 'users'})
 export class User{
@@ -16,4 +19,11 @@ export class User{
 
     @Column({nullable : true})
     authStrategy: string;
+
+    @OneToOne(()=> Profiles)
+    @JoinColumn()
+    profiles : Profiles
+
+    @OneToMany(()=> Post,(post) => post.user)
+    posts : Post[];
 }

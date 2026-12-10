@@ -3,6 +3,7 @@ import { UsersService } from "../../service/users/users.service";
 import { CreateUser } from "../../dtos/CreateUser.dto";
 import { UpdateUser } from "../../dtos/UpdateUser.dto";
 import { CreateUserProfiles } from "../../dtos/CreateUserProfiles.dto";
+import { CreateUserPost } from "../../dtos/CreateUserPost.dto";
 
 
 @Controller('users')
@@ -35,5 +36,10 @@ export class UsersController{
     @Post(':id/profiles')
     createUserProfiles(@Param('id', ParseIntPipe) id : number, @Body() userProfiles : CreateUserProfiles){
         return this.userService.createUserProfiles(id,userProfiles);
+    }
+
+    @Post(':id/posts')
+    createUserPost(@Param('id', ParseIntPipe)id : number , @Body() userPost : CreateUserPost){
+        return this.userService.createUserPost(id,userPost);
     }
 }

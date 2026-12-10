@@ -14,3 +14,7 @@ export type CreateUserProfilesParam = {
     age : number;
     dob : string;
 } 
+export type CreatUserPostParam = {
+    title : string;
+    description : string;
+}
